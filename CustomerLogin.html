@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SBI - Customer Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f6f9ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    h1 { margin: 0 0 20px; font-size: 20px; color: #0b5ed7; }
+    label { display: block; margin-top: 12px; }
+    input {
+      width: 100%; padding: 10px;
+      border: 1px solid #ccc; border-radius: 8px;
+      margin-top: 6px;
+    }
+    .btn {
+      width: 100%; margin-top: 18px;
+      padding: 10px; border: none; border-radius: 8px;
+      background: #0b5ed7; color: #fff; font-weight: bold;
+      cursor: pointer;
+    }
+    .error { color: red; font-size: 13px; margin-top: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>SBI Login</h1>
+    <form id="loginForm">
+      <label for="custId">Customer ID</label>
+      <input type="text" id="custId" name="custId" required />
+      <label for="pwd">Password</label>
+      <input type="password" id="pwd" name="pwd" required />
+      <button type="submit" class="btn">Login</button>
+      <p id="error" class="error">Invalid credentials</p>
+    </form>
+  </div>
+
+  <script>
+    const demo = { user: 'demoUser', pass: 'demoPass' };
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const uid = document.getElementById('custId').value;
+      const pw = document.getElementById('pwd').value;
+      if(uid === demo.user && pw === demo.pass){
+        location.href = 'dashboard.html?user=' + encodeURIComponent(uid);
+      } else {
+        document.getElementById('error').style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

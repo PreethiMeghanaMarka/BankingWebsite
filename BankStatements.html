@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SBI - Bank Statements</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#f4f7fb; }
+    header { background:#fff; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    .container { max-width:1000px; margin:20px auto; padding:0 20px; }
+    .card { background:#fff; border-radius:10px; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.08); }
+    table { width:100%; border-collapse:collapse; margin-top:12px; }
+    th, td { padding:10px; border-bottom:1px solid #eee; text-align:left; }
+    th { background:#f0f4fb; font-size:13px; }
+    .credit { color:green; font-weight:bold; }
+    .debit { color:red; }
+    .btn { padding:8px 12px; border:none; border-radius:6px; background:#0b5ed7; color:#fff; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>SBI Statements</h2>
+    <button class="btn" onclick="location.href='dashboard.html'">Back</button>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h3>Transaction History</h3>
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Description</th><th>Type</th><th>Amount (₹)</th><th>Balance (₹)</th></tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const txns = [
+      {date:'2025-09-10', desc:'Salary Credit', type:'credit', amount:45000, bal:52430.50},
+      {date:'2025-09-02', desc:'Grocery Store', type:'debit', amount:1245, bal:742.50},
+      {date:'2025-08-28', desc:'Electricity Bill', type:'debit', amount:2340, bal:4987.50},
+      {date:'2025-08-15', desc:'ATM Withdrawal', type:'debit', amount:2000, bal:7327.50}
+    ];
+    function render(){
+      const tbody = document.getElementById('tbody');
+      txns.forEach(t=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${t.date}</td>
+          <td>${t.desc}</td>
+          <td>${t.type === 'credit' ? '<span class="credit">Credit</span>' : '<span class="debit">Debit</span>'}</td>
+          <td>${t.amount.toLocaleString('en-IN',{minimumFractionDigits:2})}</td>
+          <td>${t.bal.toLocaleString('en-IN',{minimumFractionDigits:2})}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    render();
+  </script>
+</body>
+</html>
